@@ -17,6 +17,7 @@ headers = {
     "Sec-Fetch-Site": "same-origin",
     "Upgrade-Insecure-Requests": "1"
 }
+players_amount = int(input("Write how much ranking players to fetch: "))
 
 players_arr = []
 try:
@@ -24,7 +25,7 @@ try:
     response.raise_for_status()
     soup = BeautifulSoup(response.text,"html.parser")
     players = soup.select(".player-stats .lastName")
-    for i,player in enumerate(players[:10], 1):
+    for i,player in enumerate(players[:players_amount], 1):
         players_arr.append({"Player": player.text.strip(), "Ranking": i})
         print(f"{i} - {player.text.strip()}")
 except requests.exceptions.RequestException as e:
